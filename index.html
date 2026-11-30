@@ -577,38 +577,36 @@
       </div>
 
       <div id="adminPinGate">
-        <label for="adminPinInput">PIN de acceso privado</label>
-        <input type="password" id="adminPinInput" placeholder="1234" />
-        <button type="button" class="btn btn-primary" id="btnUnlockAdmin">Entrar al Panel Privado</button>
+       <label for="cfgAdminPin">PIN del Panel Privado</label>
+          <input type="text" id="cfgAdminPin" placeholder="1234" />
+
+          <hr style="margin:14px 0; opacity:0.25;" />
+          <h3>Cloudinary (Fotos de Cédula y RIF en Nivel VIP)</h3>
+          <label for="cfgCloudName">Cloudinary Cloud Name</label>
+          <input type="text" id="cfgCloudName" placeholder="Ej: dxyz123ab" />
+
+          <label for="cfgUploadPreset">Cloudinary Upload Preset (Unsigned)</label>
+          <input type="text" id="cfgUploadPreset" placeholder="Ej: bh_vip_uploads" />
+
+          <hr style="margin:14px 0; opacity:0.25;" />
+          <h3>Respaldo en GitHub</h3>
+          <label for="cfgGhOwner">Usuario de GitHub</label>
+          <input type="text" id="cfgGhOwner" placeholder="breidyacuna" />
+
+          <label for="cfgGhRepo">Repositorio de Respaldo</label>
+          <input type="text" id="cfgGhRepo" placeholder="bh-vip" />
+
+          <label for="cfgGhPath">Archivo JSON en el repositorio</label>
+          <input type="text" id="cfgGhPath" placeholder="expedientes_vip.json" />
+
+          <label for="cfgGhToken">Token de GitHub (ghp_...)</label>
+          <input type="password" id="cfgGhToken" placeholder="ghp_xxxxxxxxxxxx" />
+
+          <button type="button" class="btn btn-primary" id="btnSaveServicesCfg">Guardar Conexiones</button>
+        </div>
       </div>
-
-      <div id="adminPanelBody" class="hidden">
-        <div class="tabs-bar">
-          <button type="button" class="tab-btn active" data-admintab="tabStoresCfg">1. Tiendas y Links</button>
-          <button type="button" class="tab-btn" data-admintab="tabPaymentsCfg">2. Pagos y Facturas</button>
-          <button type="button" class="tab-btn" data-admintab="tabUsersVip">3. Socias y Nivel VIP</button>
-          <button type="button" class="tab-btn" data-admintab="tabServicesCfg">4. EmailJS y Firebase</button>
-        </div>
-
-        <!-- TAB 1: NOMBRES Y LINKS DE TIENDAS -->
-        <div id="tabStoresCfg">
-          <p class="card-sub">Personaliza el nombre visible y el enlace directo de cada tienda online.</p>
-          <div class="grid-2">
-            <div>
-              <label for="cfgStore1Name">Nombre Tienda 1</label>
-              <input type="text" id="cfgStore1Name" />
-              <label for="cfgStore1Url">Link Tienda 1</label>
-              <input type="url" id="cfgStore1Url" placeholder="https://..." />
-            </div>
-            <div>
-              <label for="cfgStore2Name">Nombre Tienda 2</label>
-              <input type="text" id="cfgStore2Name" />
-              <label for="cfgStore2Url">Link Tienda 2</label>
-              <input type="url" id="cfgStore2Url" placeholder="https://..." />
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary" id="btnSaveStoresCfg">Guardar Tiendas y Enlaces</button>
-        </div>
+    </div>
+  </div>
 
         <!-- TAB 2: MÉTODOS DE PAGO Y VERIFICACIÓN DE FACTURAS -->
         <div id="tabPaymentsCfg" class="hidden">
