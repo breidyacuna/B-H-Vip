@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>B&amp;H Beauty &amp; B&amp;H Hadasa Style — Portal VIP</title>
-  <style>
+ <style>
     :root {
-      --bg: #fdf8fa;
-      --surface: #ffffff;
-      --surface-soft: #faf2f6;
-      --text: #1f1720;
-      --muted: #6b5d6d;
-      --primary: #9d2458;
-      --primary-dark: #781741;
-      --accent: #c8963e;
+      --bg: #fff5f8;
+      --surface: rgba(255, 255, 255, 0.90);
+      --surface-soft: #fdecf3;
+      --text: #2a1d28;
+      --muted: #786274;
+      --primary: #c84b7c;
+      --primary-dark: #a2325f;
+      --accent: #d4a359;
       --ok: #197b4c;
       --warn: #b26a00;
-      --border: #eadce3;
-      --radius: 16px;
-      --shadow: 0 10px 28px rgba(72, 22, 46, 0.08);
+      --border: #f2d4e1;
+      --radius: 20px;
+      --shadow: 0 14px 36px rgba(162, 50, 95, 0.11);
     }
 
     * {
@@ -33,6 +33,20 @@
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      position: relative;
+    }
+
+    /* Capa de GIF / movimiento suave de fondo (cambia la URL por el enlace de tu GIF) */
+    .bg-motion-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(135deg, rgba(255, 244, 248, 0.86), rgba(244, 236, 255, 0.86)),
+        url("PON_AQUI_EL_ENLACE_DE_TU_GIF.gif");
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
     }
 
     .hidden {
@@ -40,13 +54,14 @@
     }
 
     header {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 16px rgba(162, 50, 95, 0.05);
     }
 
     .header-inner {
@@ -63,19 +78,31 @@
       cursor: pointer;
       user-select: none;
       display: inline-flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
     }
 
     .brand-title {
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       color: var(--primary);
       letter-spacing: 0.2px;
+      display: block;
     }
 
     .brand-sub {
       font-size: 0.78rem;
       color: var(--muted);
+      display: block;
     }
 
     .header-actions {
@@ -93,6 +120,7 @@
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
@@ -116,9 +144,35 @@
       background: var(--surface-soft);
       border-left: 4px solid var(--primary);
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 16px;
       font-size: 0.92rem;
+    }
+
+    .terms-box {
+      max-height: 165px;
+      overflow-y: auto;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .terms-accept-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .terms-accept-row input[type="checkbox"] {
+      width: auto;
+      margin: 3px 0 0 0;
     }
 
     .grid-2 {
@@ -145,7 +199,7 @@
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.95rem;
       background: #fff;
       color: var(--text);
@@ -153,7 +207,7 @@
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(157, 36, 88, 0.25);
+      outline: 2px solid rgba(200, 75, 124, 0.25);
       border-color: var(--primary);
     }
 
@@ -163,7 +217,7 @@
       justify-content: center;
       gap: 6px;
       padding: 10px 16px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: none;
       font-weight: 600;
       font-size: 0.92rem;
@@ -177,7 +231,7 @@
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), #df6d99);
       color: #fff;
     }
 
@@ -205,7 +259,7 @@
     }
 
     .badge-vip {
-      background: rgba(200, 150, 62, 0.18);
+      background: rgba(212, 163, 89, 0.22);
       color: #7c5814;
     }
 
@@ -227,7 +281,7 @@
     .stat-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
     }
 
@@ -245,20 +299,20 @@
 
     .item-card {
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
       margin-bottom: 10px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.96);
     }
 
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #1f1720;
+      background: #2a1d28;
       color: #fff;
       padding: 12px 18px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.9rem;
       z-index: 999;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
@@ -268,7 +322,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(25, 14, 22, 0.56);
+      background: rgba(42, 29, 40, 0.56);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -299,11 +353,15 @@
   </style>
 </head>
 <body>
+  <div class="bg-motion-layer"></div>
   <header>
     <div class="header-inner">
       <div class="brand-trigger" id="brandTrigger" title="Acceso administrativo">
-        <span class="brand-title">B&amp;H Beauty &amp; B&amp;H Hadasa Style</span>
-        <span class="brand-sub">Portal de Socias, Facturas y Cuotas de Productos</span>
+        <img src="PON_AQUI_EL_ENLACE_DE_TU_LOGO.png" alt="Logo B&amp;H" class="brand-logo-img" onerror="this.style.display='none'" />
+        <div>
+          <span class="brand-title">B&amp;H Beauty &amp; B&amp;H Hadasa Style</span>
+          <span class="brand-sub">Portal de Socias, Facturas y Cuotas de Productos</span>
+        </div>
       </div>
       <div class="header-actions" id="headerUserBar">
         <button type="button" class="btn btn-secondary btn-sm hidden" id="btnSwitchToLogin">Ya tengo cuenta</button>
@@ -353,12 +411,20 @@
         <label for="regEmail">Correo electrónico</label>
         <input type="email" id="regEmail" placeholder="correo@ejemplo.com" />
 
-        <button type="button" class="btn btn-primary" id="btnSendOtp">Registrarme y enviar código de validación</button>
+        <div class="terms-box">
+          <strong>Términos, Condiciones y Políticas de B&amp;H Beauty &amp; B&amp;H Hadasa Style</strong>
+          <p style="margin-top:6px;">1. <strong>Saldo inicial y pedido mínimo:</strong> Al registrarte inicias con saldo pendiente en <strong>$0.00</strong>. El pedido mínimo en nuestras tiendas es de <strong>$15.00</strong>.</p>
+          <p style="margin-top:6px;">2. <strong>Pagos y días de gracia:</strong> Cada factura o cuota de producto cuenta con fecha programada y días de gracia para reportar el pago. Los pagos se consideran firmes una vez verificados.</p>
+          <p style="margin-top:6px;">3. <strong>Incumplimiento, mora o desaparición:</strong> Si una clienta o socia no paga en el plazo acordado, presenta atrasos sin justificación o deja de responder, se podrán suspender beneficios o cuotas, reasignar productos y dejar constancia en su expediente.</p>
+          <p style="margin-top:6px;">4. <strong>Entrega y verificación VIP:</strong> Las entregas de productos se coordinan tras verificar el pago correspondiente. El Nivel VIP requiere datos verídicos (dirección, cédula y RIF).</p>
+        </div>
 
-        <div id="otpVerifyBox" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-          <label for="otpInput">Código de 6 dígitos enviado a tu correo</label>
-          <input type="text" id="otpInput" maxlength="6" placeholder="123456" />
-          <button type="button" class="btn btn-primary" id="btnConfirmOtp">Validar código y entrar</button>
+        <label class="terms-accept-row" for="acceptTermsCheckbox">
+          <input type="checkbox" id="acceptTermsCheckbox" />
+          <span>He leído y acepto los <strong>Términos, Condiciones y Políticas</strong>, incluyendo las reglas de pago, días de gracia y consecuencias por incumplimiento.</span>
+        </label>
+
+        <button type="button" class="btn btn-primary" id="btnSendOtp">Registrarme y enviar código de validación</button>
         </div>
       </div>
 
@@ -1271,7 +1337,228 @@
           return;
         }
 
-        pendingRegistration = { nombre, apellido, cedula, telefono, email };
+        pendingRegistration = { nombre, apellido, cedula, telefono, email, acceptedTermsAt: new Date().toISOString() };
+        generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+
+        try {
+          await sendOtpEmail(email, generatedOtp);
+          document.getElementById('otpVerifyBox').classList.remove('hidden');
+          notify('Código enviado. Revisa tu correo e introdúcelo aquí.');
+        } catch (err) {
+          notify('Error al enviar correo: ' + (err.message || 'revisa EmailJS'));
+        }
+      });
+
+      document.getElementById('btnConfirmOtp').addEventListener('click', async () => {
+        const code = document.getElementById('otpInput').value.trim();
+        if (!pendingRegistration || code !== generatedOtp) {
+          notify('El código no coincide.');
+          return;
+        }
+        const emailKey = pendingRegistration.email;
+        const remoteUser = await loadUserFromFirestoreIfExists(emailKey);
+        state.users[emailKey] = remoteUser
+          ? { ...makeInitialUser(pendingRegistration), ...remoteUser, verifiedEmail: true }
+          : makeInitialUser(pendingRegistration);
+        state.currentUserEmail = emailKey;
+        pendingRegistration = null;
+        generatedOtp = '';
+        saveState();
+        renderPlatform();
+        notify('¡Correo validado! Bienvenida a la plataforma.');
+      });
+
+      document.getElementById('btnLoginEmail').addEventListener('click', async () => {
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        if (!email) {
+          notify('Escribe tu correo electrónico.');
+          return;
+        }
+        if (!state.users[email]) {
+          const remote = await loadUserFromFirestoreIfExists(email);
+          if (remote) {
+            state.users[email] = remote;
+          }
+        }
+        if (!state.users[email]) {
+          notify('Ese correo no está registrado aún. Regístrate primero.');
+          return;
+        }
+        state.currentUserEmail = email;
+        saveState();
+        renderPlatform();
+        notify('Sesión iniciada.');
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        state.currentUserEmail = null;
+        saveState();
+        renderPlatform();
+      });
+
+      document.getElementById('btnSubmitVipKyc').addEventListener('click', async () => {
+        const user = state.currentUserEmail ? state.users[state.currentUserEmail] : null;
+        if (!user) return;
+        const address = document.getElementById('vipAddressInput').value.trim();
+        const cedFile = document.getElementById('vipCedulaFile').files[0];
+        const rifFile = document.getElementById('vipRifFile').files[0];
+
+        if (!address) {
+          notify('Escribe tu dirección.');
+          return;
+        }
+
+        try {
+          if (cedFile) {
+            user.vipCedulaUrl = await uploadVipDocToCloudinary(cedFile, state.config);
+          }
+          if (rifFile) {
+            user.vipRifUrl = await uploadVipDocToCloudinary(rifFile, state.config);
+          }
+          user.vipAddress = address;
+          user.vipKycStatus = (user.vipCedulaUrl && user.vipRifUrl) ? 'enviado' : 'parcial';
+          saveState();
+          renderPlatform();
+          await backupExpedientesToGitHub({ users: state.users, cuotasProductos: state.cuotasProductos }, state.config);
+          notify('Verificación VIP guardada.');
+        } catch (err) {
+          notify(err.message || 'Error al guardar verificación VIP.');
+        }
+      });
+
+      document.getElementById('brandTrigger').addEventListener('click', () => {
+        document.getElementById('adminModal').classList.remove('hidden');
+        document.getElementById('adminPinInput').value = '';
+      });
+
+      document.getElementById('btnCloseAdminModal').addEventListener('click', () => {
+        document.getElementById('adminModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnUnlockAdmin').addEventListener('click', () => {
+        const pin = document.getElementById('adminPinInput').value.trim();
+        if (pin !== (state.config.adminPin || '1234')) {
+          notify('PIN incorrecto.');
+          return;
+        }
+        document.getElementById('adminPinGate').classList.add('hidden');
+        document.getElementById('adminPanelBody').classList.remove('hidden');
+        renderAdminSections();
+      });
+
+      document.querySelectorAll('[data-admintab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-admintab');
+          ['tabStoresCfg', 'tabPaymentsCfg', 'tabUsersVip', 'tabServicesCfg'].forEach(id => {
+            document.getElementById(id).classList.toggle('hidden', id !== targetId);
+          });
+          document.querySelectorAll('[data-admintab]').forEach(b => {
+            b.classList.toggle('btn-primary', b === btn);
+            b.classList.toggle('btn-secondary', b !== btn);
+          });
+        });
+      });
+
+      document.getElementById('btnSaveStoresCfg').addEventListener('click', () => {
+        state.config.linkBeauty = document.getElementById('cfgLinkBeauty').value.trim();
+        state.config.linkStyle = document.getElementById('cfgLinkStyle').value.trim();
+        saveState();
+        renderPlatform();
+        notify('Enlaces de tiendas guardados.');
+      });
+
+      document.getElementById('btnCreateInvoiceAdmin').addEventListener('click', () => {
+        const email = document.getElementById('newInvUserEmail').value.trim().toLowerCase();
+        const concepto = document.getElementById('newInvConcept').value.trim() || 'Pedido B&H';
+        const monto = parseFloat(document.getElementById('newInvAmount').value);
+
+        if (!email || !state.users[email]) {
+          notify('Ingresa el correo de una socia registrada.');
+          return;
+        }
+        if (isNaN(monto) || monto <= 0) {
+          notify('Ingresa un monto mayor a 0.00.');
+          return;
+        }
+
+        const nuevaFactura = {
+          id: 'FAC-' + Math.floor(1000 + Math.random() * 9000),
+          concepto,
+          monto,
+          estado: 'pendiente',
+          referencia: '',
+          fecha: new Date().toLocaleDateString()
+        };
+
+        state.users[email].invoices = state.users[email].invoices || [];
+        state.users[email].invoices.unshift(nuevaFactura);
+        saveState();
+        renderPlatform();
+        renderAdminPendingPayments();
+        document.getElementById('newInvConcept').value = '';
+        document.getElementById('newInvAmount').value = '';
+        notify(`Factura ${nuevaFactura.id} por $${monto.toFixed(2)} asignada a ${email}.`);
+      });
+
+      document.getElementById('prodCuotaPrecio').addEventListener('input', actualizarResumenCuotaProducto);
+      document.getElementById('prodCuotaCantidad').addEventListener('input', actualizarResumenCuotaProducto);
+
+      document.getElementById('btnCrearCuotaProducto').addEventListener('click', async () => {
+        try {
+          const plan = crearCuotaProductoDesdeAdmin(state, () => {
+            saveState();
+            renderPlatform();
+            renderAdminProductPlans();
+          });
+          notify(`Plan ${plan.id} creado ($${plan.montoCuota.toFixed(2)} por cuota).`);
+          try {
+            await backupExpedientesToGitHub({ users: state.users, cuotasProductos: state.cuotasProductos }, state.config);
+          } catch (e) {
+            console.warn(e);
+          }
+        } catch (err) {
+          notify(err.message || 'No se pudo crear el plan de cuotas.');
+        }
+      });
+
+      document.getElementById('btnSaveServicesCfg').addEventListener('click', () => {
+        state.config.ejsService = document.getElementById('cfgEjsService').value.trim();
+        state.config.ejsTemplate = document.getElementById('cfgEjsTemplate').value.trim();
+        state.config.ejsKey = document.getElementById('cfgEjsKey').value.trim();
+        state.config.fbApiKey = document.getElementById('cfgFbApiKey').value.trim();
+        state.config.fbAuthDomain = document.getElementById('cfgFbAuthDomain').value.trim();
+        state.config.fbProjectId = document.getElementById('cfgFbProjectId').value.trim();
+        state.config.fbAppId = document.getElementById('cfgFbAppId').value.trim();
+        state.config.cloudName = document.getElementById('cfgCloudName').value.trim();
+        state.config.uploadPreset = document.getElementById('cfgUploadPreset').value.trim();
+        state.config.ghOwner = document.getElementById('cfgGhOwner').value.trim();
+        state.config.ghRepo = document.getElementById('cfgGhRepo').value.trim();
+        state.config.ghPath = document.getElementById('cfgGhPath').value.trim() || 'expedientes_vip.json';
+        state.config.ghToken = document.getElementById('cfgGhToken').value.trim();
+        state.config.adminPin = document.getElementById('cfgAdminPin').value.trim() || '1234';
+        saveState();
+        notify('Conexiones y configuración guardadas.');
+      });
+
+      document.getElementById('btnSendOtp').addEventListener('click', async () => {
+        const nombre = document.getElementById('regNombre').value.trim();
+        const apellido = document.getElementById('regApellido').value.trim();
+        const cedula = document.getElementById('regCedula').value.trim();
+        const telefono = document.getElementById('regTelefono').value.trim();
+        const email = document.getElementById('regEmail').value.trim().toLowerCase();
+        const acceptedTerms = document.getElementById('acceptTermsCheckbox')?.checked;
+
+        if (!nombre || !apellido || !email || !email.includes('@')) {
+          notify('Completa al menos nombre, apellido y un correo válido.');
+          return;
+        }
+
+        if (!acceptedTerms) {
+          notify('Debes leer y aceptar los Términos, Condiciones y Políticas para registrarte.');
+          return;
+        }
+
+        pendingRegistration = { nombre, apellido, cedula, telefono, email, acceptedTermsAt: new Date().toISOString() };
         generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
 
         try {
