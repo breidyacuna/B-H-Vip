@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#120d16" />
+  <title>B&H VIP | Club & Catálogo Oficial</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Firebase Compat SDKs (App + Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --bg: #0f0b14;
+      --card: #1a1423;
+      --card-2: #241c30;
+      --gold: #e5b869;
+      --gold-soft: rgba(229, 184, 105, 0.16);
+      --pink: #e86f9c;
+      --text: #f7f3fa;
+      --muted: #a99db8;
+      --ok: #38c982;
+      --warn: #f5a623;
+      --danger: #f05a6e;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #21162e 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 700;
+      background: linear-gradient(135deg, #fce2a6, var(--gold), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      cursor: pointer; user-select: none;
+    }
+    .status-pill {
+      font-size: 0.72rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(229,184,105,0.3);
+      font-weight: 600;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+
+    /* Cards & UI */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 6px; color: #fff; }
+    h3 { font-size: 1rem; margin-bottom: 10px; color: var(--gold); }
+    p.sub { font-size: 0.86rem; color: var(--muted); line-height: 1.45; margin-bottom: 14px; }
+
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card-2);
+      color: var(--text); font-size: 0.92rem; margin-bottom: 12px;
+      outline: none; transition: border 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    .btn {
+      width: 100%; padding: 13px 16px; border: none; border-radius: 12px;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, #f3cd82, #d49b42); color: #1a1205; }
+    .btn-pink { background: linear-gradient(135deg, #f07ea8, #c94b7a); color: #fff; }
+    .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ok { background: var(--ok); color: #072214; }
+    .btn-danger { background: rgba(240,90,110,0.18); color: var(--danger); border: 1px solid rgba(240,90,110,0.35); }
+    .btn-sm { padding: 8px 12px; font-size: 0.8rem; border-radius: 10px; width: auto; }
+
+    /* VIP Card */
+    .vip-pass {
+      background: linear-gradient(135deg, #2b1d38 0%, #1a1224 55%, #332218 100%);
+      border: 1px solid rgba(229, 184, 105, 0.45);
+      border-radius: 20px; padding: 20px; position: relative; overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .vip-pass::after {
+      content: "VIP"; position: absolute; right: -10px; bottom: -22px;
+      font-family: 'Playfair Display', serif; font-size: 5.5rem; font-weight: 700;
+      color: rgba(229, 184, 105, 0.06); pointer-events: none;
+    }
+    .vip-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .vip-tier {
+      background: var(--gold); color: #1b1204; font-weight: 800;
+      font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.5px;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .stat-box {
+      background: rgba(0,0,0,0.28); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; text-align: center;
+    }
+    .stat-val { font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+    .stat-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    /* Badges */
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .b-ok { background: rgba(56,201,130,0.16); color: var(--ok); }
+    .b-warn { background: rgba(245,166,35,0.16); color: var(--warn); }
+    .b-no { background: rgba(240,90,110,0.16); color: var(--danger); }
+
+    /* Catalog */
+    .tabs-row { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; }
+    .tab-chip {
+      padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+      cursor: pointer; white-space: nowrap;
+    }
+    .tab-chip.active { background: var(--gold); color: #1a1205; border-color: var(--gold); }
+
+    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .prod-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .prod-img { width: 100%; height: 150px; object-fit: cover; background: #261d33; }
+    .prod-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .prod-store { font-size: 0.68rem; color: var(--pink); font-weight: 700; text-transform: uppercase; }
+    .prod-title { font-size: 0.9rem; font-weight: 700; margin: 3px 0; }
+    .prod-price { font-size: 1rem; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+
+    /* Bottom Nav */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(20, 15, 27, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 6px;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.7rem; font-weight: 600; cursor: pointer; padding: 4px 10px;
+    }
+    .nav-item.active { color: var(--gold); }
+    .nav-icon { font-size: 1.2rem; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+      z-index: 60; display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: var(--card); border-top: 1px solid var(--gold);
+      border-radius: 22px 22px 0 0; width: 100%; max-width: 680px;
+      max-height: 90vh; overflow-y: auto; padding: 20px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { background: var(--card-2); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      background: #2b2138; color: #fff; border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.84rem;
+      z-index: 90; box-shadow: 0 8px 25px rgba(0,0,0,0.45); display: none;
+    }
+    .preview-thumb { width: 100%; max-height: 170px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--border); }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title" id="secretAdminTrigger" title="B&H VIP">✨ B&amp;H VIP</div>
+    <span class="status-pill" id="cloudStatus">Modo Local</span>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- VISTA 1: LOGIN OTP -->
+  <main class="container" id="authView">
+    <div class="card">
+      <h2>Bienvenida a B&amp;H VIP</h2>
+      <p class="sub">Accede con tu correo electrónico para consultar tus puntos, cuotas disponibles, verificación VIP y catálogos de <strong>B&amp;H Beauty</strong> y <strong>B&amp;H Hadasa Style</strong>.</p>
+
+      <div id="stepEmail">
+        <label for="loginEmail">Correo electrónico</label>
+        <input type="email" id="loginEmail" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+        <button class="btn btn-gold" id="btnSendOtp" onclick="sendOtpCode()">Enviar código de acceso</button>
+      </div>
+
+      <div id="stepOtp" class="hidden">
+        <p class="sub" id="otpSentMsg">Enviamos un código de 6 dígitos a tu correo.</p>
+        <label for="otpInput">Código de 6 dígitos</label>
+        <input type="text" id="otpInput" maxlength="6" inputmode="numeric" placeholder="000000" style="text-align:center; font-size:1.3rem; letter-spacing:6px; font-weight:700;" />
+        <button class="btn btn-gold" onclick="verifyOtpCode()">Verificar y Entrar</button>
+        <button class="btn btn-dark" style="margin-top:8px;" onclick="resetAuthStep()">Cambiar correo</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VISTA 2: APP PRINCIPAL -->
+  <main class="container hidden" id="appView">
+
+    <!-- TAB: INICIO / TARJETA VIP -->
+    <section id="tabHome">
+      <div class="vip-pass">
+        <div class="vip-top">
+          <div>
+            <div style="font-size:0.75rem; color:var(--muted);">SOCIA EXCLUSIVA</div>
+            <div style="font-size:1.2rem; font-weight:700; margin-top:2px;" id="userNameDisplay">Cliente VIP</div>
+            <div style="font-size:0.78rem; color:var(--muted);" id="userEmailDisplay">correo@ejemplo.com</div>
+          </div>
+          <span class="vip-tier" id="userTierBadge">NIVEL BRONCE</span>
+        </div>
+
+        <div class="row-between">
+          <span style="font-size:0.8rem; color:var(--muted);">Identidad:</span>
+          <span class="badge b-no" id="kycStatusBadge">Sin verificar</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="userPoints">0</div>
+            <div class="stat-lbl">Puntos VIP</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="userCredit">$0</div>
+            <div class="stat-lbl">Cupo Cuotas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="userDebt">$0</div>
+            <div class="stat-lbl">Saldo Pendiente</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Datos de perfil rápidos -->
+      <div class="card">
+        <h3>Tus Datos de Socia</h3>
+        <label>Nombre y Apellido</label>
+        <input type="text" id="profName" placeholder="Ej: María Pérez" />
+        <label>WhatsApp</label>
+        <input type="tel" id="profPhone" placeholder="Ej: +58 412 0000000" />
+        <button class="btn btn-dark" onclick="saveProfileBasic()">Actualizar mis datos</button>
+      </div>
+
+      <!-- Verificación de Identidad -->
+      <div class="card" id="kycCard">
+        <h3>Verificación de Identidad (Crédito y Cuotas)</h3>
+        <p class="sub">Sube una foto de tu documento de identidad (cédula) y una selfie actual para activar compras por cuotas.</p>
+
+        <label>1. Foto de tu Cédula de Identidad</label>
+        <input type="file" id="kycIdInput" accept="image/*" onchange="previewLocalFile(this, 'prevId')" />
+        <img id="prevId" class="preview-thumb hidden" alt="Vista previa cédula" />
+
+        <label>2. Selfie en vivo (rostro claro)</label>
+        <input type="file" id="kycSelfieInput" accept="image/*" capture="user" onchange="previewLocalFile(this, 'prevSelfie')" />
+        <img id="prevSelfie" class="preview-thumb hidden" alt="Vista previa selfie" />
+
+        <button class="btn btn-gold" id="btnSubmitKyc" onclick="submitKycDocs()">Enviar Verificación VIP</button>
+      </div>
+    </section>
+
+    <!-- TAB: CATÁLOGO -->
+    <section id="tabCatalog" class="hidden">
+      <div class="tabs-row">
+        <button class="tab-chip active" onclick="filterCatalog('ALL', this)">Todos</button>
+        <button class="tab-chip" onclick="filterCatalog('B&H Beauty', this)">💄 B&amp;H Beauty</button>
+        <button class="tab-chip" onclick="filterCatalog('B&H Hadasa Style', this)">👗 Hadasa Style</button>
+      </div>
+      <div class="products-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- TAB: PAGOS Y ABONOS -->
+    <section id="tabPayments" class="hidden">
+      <div class="card">
+        <h2>Reportar Abono o Pago</h2>
+        <p class="sub">Sube el capture de tu pago móvil, transferencia o Zelle para acreditarlo a tu cuenta y sumar puntos VIP.</p>
+
+        <label>Monto pagado ($ USD)</label>
+        <input type="number" step="0.01" id="payAmount" placeholder="Ej: 15.00" />
+
+        <label>Referencia / Nota</label>
+        <input type="text" id="payRef" placeholder="Últimos 4 dígitos o detalle" />
+
+        <label>Comprobante de pago</label>
+        <input type="file" id="payReceiptInput" accept="image/*" onchange="previewLocalFile(this, 'prevReceipt')" />
+        <img id="prevReceipt" class="preview-thumb hidden" alt="Comprobante" />
+
+        <button class="btn btn-gold" id="btnUploadPay" onclick="submitPaymentReceipt()">Subir Comprobante y Avisar por WhatsApp</button>
+      </div>
+
+      <div class="card">
+        <h3>Mis Comprobantes Enviados</h3>
+        <div id="userPaymentsList"><p class="sub">Aún no has reportado pagos.</p></div>
+      </div>
+    </section>
+
+    <!-- TAB: PERFIL / SALIR -->
+    <section id="tabAccount" class="hidden">
+      <div class="card">
+        <h2>Cuenta y Soporte</h2>
+        <p class="sub">Tu sesión se sincroniza automáticamente con la nube cuando está configurada.</p>
+        <button class="btn btn-pink" style="margin-bottom:10px;" onclick="contactAdminWhatsApp()">💬 Escribir por WhatsApp a B&amp;H</button>
+        <button class="btn btn-danger" onclick="logoutUser()">Cerrar Sesión</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+  <nav class="bottom-nav hidden" id="bottomNav">
+    <button class="nav-item active" onclick="switchTab('tabHome', this)"><span class="nav-icon">💎</span>Mi VIP</button>
+    <button class="nav-item" onclick="switchTab('tabCatalog', this)"><span class="nav-icon">🛍️</span>Catálogo</button>
+    <button class="nav-item" onclick="switchTab('tabPayments', this)"><span class="nav-icon">💳</span>Abonos</button>
+    <button class="nav-item" onclick="switchTab('tabAccount', this)"><span class="nav-icon">👤</span>Cuenta</button>
+  </nav>
+
+  <!-- MODAL PANEL ADMINISTRATIVO -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>🔐 Panel Privado B&amp;H VIP</h2>
+        <button class="close-btn" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <!-- Login PIN Admin -->
+      <div id="adminPinBox">
+        <label>Ingresa el PIN de Administración</label>
+        <input type="password" id="adminPinInput" placeholder="••••" inputmode="numeric" />
+        <button class="btn btn-gold" onclick="unlockAdmin()">Desbloquear Panel</button>
+      </div>
+
+      <!-- Contenido Admin Desbloqueado -->
+      <div id="adminContent" class="hidden">
+        <div class="tabs-row">
+          <button class="tab-chip active" onclick="switchAdminTab('admConfig', this)">⚙️ Conexiones</button>
+          <button class="tab-chip" onclick="switchAdminTab('admProducts', this)">📦 Productos</button>
+          <button class="tab-chip" onclick="switchAdminTab('admUsers', this)">👥 Clientes VIP</button>
+        </div>
+
+        <!-- SUBTAB 1: CONEXIONES -->
+        <div id="admConfig">
+          <h3>Configurar Firebase, Cloudinary y EmailJS</h3>
+          <p class="sub">Pega tus credenciales sin comillas ni espacios extra y pulsa Guardar Conexiones.</p>
+
+          <label>Firebase apiKey</label>
+          <input type="text" id="cfgFbApiKey" placeholder="AIzaSy..." />
+          <label>Firebase authDomain</label>
+          <input type="text" id="cfgFbAuthDomain" placeholder="tu-proyecto.firebaseapp.com" />
+          <label>Firebase projectId</label>
+          <input type="text" id="cfgFbProjectId" placeholder="tu-proyecto" />
+          <label>Firebase appId</label>
+          <input type="text" id="cfgFbAppId" placeholder="1:000000:web:000000" />
+
+          <hr style="border-color:var(--border); margin:14px 0;" />
+
+          <label>Cloudinary Cloud Name</label>
+          <input type="text" id="cfgCloudName" placeholder="Ej: dxyz123ab" />
+          <label>Cloudinary Upload Preset (Unsigned)</label>
+          <input type="text" id="cfgUploadPreset" placeholder="Ej: bh_vip_uploads" />
+
+          <hr style="border-color:var(--border); margin:14px 0;" />
+
+          <label>EmailJS Service ID</label>
+          <input type="text" id="cfgEjsService" placeholder="service_xxxxxxx" />
+          <label>EmailJS Template ID</label>
+          <input type="text" id="cfgEjsTemplate" placeholder="template_xxxxxxx" />
+          <label>EmailJS Public Key</label>
+          <input type="text" id="cfgEjsKey" placeholder="Public Key de EmailJS" />
+
+          <hr style="border-color:var(--border); margin:14px 0;" />
+
+          <label>WhatsApp de la tienda (con código país, sin +)</label>
+          <input type="text" id="cfgWaNumber" placeholder="Ej: 584120000000" />
+          <label>Cambiar PIN Admin (actual: 1234)</label>
+          <input type="text" id="cfgAdminPin" placeholder="1234" />
+
+          <button class="btn btn-gold" onclick="saveServiceConfig()">Guardar Conexiones</button>
+        </div>
+
+        <!-- SUBTAB 2: PRODUCTOS -->
+        <div id="admProducts" class="hidden">
+          <h3>Agregar Producto al Catálogo</h3>
+          <label>Tienda</label>
+          <select id="newProdStore">
+            <option value="B&H Beauty">B&H Beauty</option>
+            <option value="B&H Hadasa Style">B&H Hadasa Style</option>
+          </select>
+          <label>Nombre del producto</label>
+          <input type="text" id="newProdTitle" placeholder="Ej: Serum Hidratante Vitamina C" />
+          <label>Precio ($ USD)</label>
+          <input type="number" step="0.01" id="newProdPrice" placeholder="Ej: 12.50" />
+          <label>Foto del producto</label>
+          <input type="file" id="newProdImgFile" accept="image/*" />
+          <button class="btn btn-gold" id="btnAddProd" onclick="adminAddProduct()">Publicar Producto</button>
+
+          <h3 style="margin-top:18px;">Productos Publicados</h3>
+          <div id="adminProductsList"></div>
+        </div>
+
+        <!-- SUBTAB 3: CLIENTES -->
+        <div id="admUsers" class="hidden">
+          <h3>Gestión de Socias VIP</h3>
+          <div id="adminUsersList"><p class="sub">Cargando clientas...</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================
+       ESTADO GLOBAL Y CONFIGURACIÓN
+    ========================================== */
+    const LS_CFG_KEY = 'bh_vip_service_config_v1';
+    const LS_SESSION_KEY = 'bh_vip_current_email';
+    const LS_USERS_KEY = 'bh_vip_local_users';
+    const LS_PRODS_KEY = 'bh_vip_local_products';
+
+    let appConfig = {
+      fbApiKey: '', fbAuthDomain: '', fbProjectId: '', fbAppId: '',
+      cloudName: '', uploadPreset: '',
+      ejsService: '', ejsTemplate: '', ejsKey: '',
+      waNumber: '584120000000',
+      adminPin: '1234'
+    };
+
+    let db = null;
+    let generatedOtp = '';
+    let pendingEmail = '';
+    let currentUser = null;
+    let productsCache = [];
+    let currentCatalogFilter = 'ALL';
+
+    const defaultProducts = [
+      { id: 'p1', store: 'B&H Beauty', title: 'Kit Skincare Glow Diario', price: 18.00, image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80' },
+      { id: 'p2', store: 'B&H Hadasa Style', title: 'Conjunto Casual Chic', price: 25.00, image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    /* ==========================================
+       INICIALIZACIÓN
+    ========================================== */
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadConfigFromStorage();
+      initExternalServices();
+      await loadProducts();
+
+      const savedEmail = localStorage.getItem(LS_SESSION_KEY);
+      if (savedEmail) {
+        await loginUserByEmail(savedEmail);
+      }
+
+      document.getElementById('secretAdminTrigger').addEventListener('click', openAdminModal);
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400);
+    }
+
+    function loadConfigFromStorage() {
+      try {
+        const raw = localStorage.getItem(LS_CFG_KEY);
+        if (raw) appConfig = { ...appConfig, ...JSON.parse(raw) };
+      } catch (e) { console.error(e); }
+    }
+
+    function initExternalServices() {
+      // EmailJS
+      if (appConfig.ejsKey && window.emailjs) {
+        try { emailjs.init({ publicKey: appConfig.ejsKey.trim() }); } catch (e) { console.warn('EmailJS init:', e); }
+      }
+
+      // Firebase Firestore
+      const pill = document.getElementById('cloudStatus');
+      if (appConfig.fbApiKey && appConfig.fbProjectId && appConfig.fbAppId) {
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp({
+              apiKey: appConfig.fbApiKey.trim(),
+              authDomain: appConfig.fbAuthDomain.trim(),
+              projectId: appConfig.fbProjectId.trim(),
+              appId: appConfig.fbAppId.trim()
+            });
+          }
+          db = firebase.firestore();
+          pill.textContent = '🟢 Nube Activa';
+          pill.style.color = '#38c982';
+        } catch (err) {
+          console.error('Firebase error:', err);
+          pill.textContent = '⚠️ Error Firebase';
+        }
+      } else {
+        pill.textContent = 'Modo Local';
+      }
+    }
+
+    /* ==========================================
+       AUTENTICACIÓN OTP CON EMAILJS
+    ========================================== */
+    async function sendOtpCode() {
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showToast('Ingresa un correo electrónico válido.');
+        return;
+      }
+
+      const btn = document.getElementById('btnSendOtp');
+      btn.disabled = true;
+      btn.textContent = 'Enviando código...';
+
+      generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+      pendingEmail = email;
+
+      if (appConfig.ejsService && appConfig.ejsTemplate && appConfig.ejsKey) {
+        try {
