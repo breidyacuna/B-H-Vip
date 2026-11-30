@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B&amp;H Beauty &amp; B&amp;H Hadasa Style — Portal VIP</title>
- <style>
+  <title>B&amp;H Beauty &amp; B&amp;H Hadasa Style — Boutique &amp; Portal VIP</title>
+  <style>
     :root {
-      --bg: #fff5f8;
-      --surface: rgba(255, 255, 255, 0.90);
-      --surface-soft: #fdecf3;
-      --text: #2a1d28;
-      --muted: #786274;
-      --primary: #c84b7c;
-      --primary-dark: #a2325f;
-      --accent: #d4a359;
+      --bg-pastel-1: #fff2f7;
+      --bg-pastel-2: #f5ecff;
+      --bg-pastel-3: #fff9ec;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-strong: #ffffff;
+      --surface-soft: #fde8f1;
+      --text: #2c1b29;
+      --muted: #7a5f75;
+      --primary: #c9467a;
+      --primary-dark: #9e2c59;
+      --primary-soft: #f6b8d0;
+      --gold: #cfa04e;
       --ok: #197b4c;
       --warn: #b26a00;
-      --border: #f2d4e1;
-      --radius: 20px;
-      --shadow: 0 14px 36px rgba(162, 50, 95, 0.11);
+      --border: rgba(226, 178, 200, 0.65);
+      --radius: 22px;
+      --shadow: 0 16px 40px rgba(158, 44, 89, 0.12);
     }
 
     * {
@@ -28,25 +32,45 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-pastel-1), var(--bg-pastel-2) 55%, var(--bg-pastel-3));
+      overflow-x: hidden;
       position: relative;
     }
 
-    /* Capa de GIF / movimiento suave de fondo (cambia la URL por el enlace de tu GIF) */
+    /* Capa de movimiento suave + soporte para GIF de fondo */
     .bg-motion-layer {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       background-image:
-        linear-gradient(135deg, rgba(255, 244, 248, 0.86), rgba(244, 236, 255, 0.86)),
-        url("PON_AQUI_EL_ENLACE_DE_TU_GIF.gif");
-      background-size: cover;
-      background-position: center;
+        radial-gradient(circle at 15% 20%, rgba(255, 194, 220, 0.55), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(214, 186, 255, 0.50), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 228, 179, 0.55), transparent 50%);
+      /* Si tienes un enlace real de GIF, descomenta o reemplaza la línea de abajo:
+         background-image: url("TU_ENLACE_REAL_AQUI.gif");
+         background-size: cover;
+         background-position: center; */
+      animation: pastelFloat 14s ease-in-out infinite alternate;
       pointer-events: none;
+    }
+
+    .bg-sparkles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.85) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    @keyframes pastelFloat {
+      0% { transform: scale(1) translateY(0px); }
+      100% { transform: scale(1.04) translateY(-10px); }
     }
 
     .hidden {
@@ -54,18 +78,18 @@
     }
 
     header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 14px 20px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 16px rgba(162, 50, 95, 0.05);
+      z-index: 50;
+      box-shadow: 0 6px 24px rgba(158, 44, 89, 0.07);
     }
 
     .header-inner {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -80,27 +104,54 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      background: rgba(253, 232, 241, 0.7);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .brand-logo-img {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+    .brand-trigger:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(201, 70, 122, 0.14);
+    }
+
+    .brand-logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd1e3, #e7d4ff, #ffe8b8);
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(201, 70, 122, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border: 2px solid var(--border);
-      background: var(--surface-soft);
+      display: block;
     }
 
     .brand-title {
       font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--primary);
-      letter-spacing: 0.2px;
+      font-size: 1.06rem;
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary), #9b4dca);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       display: block;
+      line-height: 1.2;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       display: block;
     }
@@ -113,24 +164,51 @@
     }
 
     main {
-      max-width: 1040px;
-      margin: 24px auto 56px;
+      max-width: 1060px;
+      margin: 26px auto 64px;
       padding: 0 18px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.92), rgba(253, 232, 241, 0.88), rgba(243, 232, 255, 0.88));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
     .card {
       background: var(--surface);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .card-title {
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text);
       margin-bottom: 6px;
     }
 
@@ -141,43 +219,59 @@
     }
 
     .notice-min {
-      background: var(--surface-soft);
+      background: linear-gradient(90deg, rgba(253, 226, 238, 0.85), rgba(245, 234, 255, 0.85));
       border-left: 4px solid var(--primary);
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 16px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
       font-size: 0.92rem;
     }
 
     .terms-box {
-      max-height: 165px;
+      max-height: 175px;
       overflow-y: auto;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface-soft);
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 250, 252, 0.95);
       border: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--text);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .terms-box ul {
+      margin-left: 18px;
+      margin-top: 8px;
+    }
+
+    .terms-box li {
+      margin-bottom: 6px;
     }
 
     .terms-accept-row {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(253, 232, 241, 0.65);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.89rem;
       cursor: pointer;
     }
 
     .terms-accept-row input[type="checkbox"] {
-      width: auto;
-      margin: 3px 0 0 0;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
     }
 
@@ -190,24 +284,24 @@
     label {
       display: block;
       font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 5px;
+      font-weight: 700;
+      margin-bottom: 6px;
       color: var(--text);
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.95rem;
-      background: #fff;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      background: rgba(255, 255, 255, 0.95);
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(200, 75, 124, 0.25);
+      outline: 3px solid rgba(201, 70, 122, 0.2);
       border-color: var(--primary);
     }
 
@@ -216,14 +310,18 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 16px;
-      border-radius: 12px;
+      padding: 11px 18px;
+      border-radius: 14px;
       border: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.08s ease, background 0.15s ease;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
     }
 
     .btn:active {
@@ -231,41 +329,40 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #df6d99);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
+      background: linear-gradient(135deg, var(--primary), #e26a9b);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(201, 70, 122, 0.24);
     }
 
     .btn-secondary {
-      background: var(--surface-soft);
-      color: var(--primary);
+      background: #ffffff;
+      color: var(--primary-dark);
       border: 1px solid var(--border);
     }
 
     .btn-sm {
-      padding: 7px 12px;
+      padding: 8px 13px;
       font-size: 0.84rem;
+      border-radius: 12px;
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
     }
 
     .badge-vip {
-      background: rgba(212, 163, 89, 0.22);
-      color: #7c5814;
+      background: linear-gradient(135deg, #ffe6a8, #ffd0e4);
+      color: #6c4312;
+      border: 1px solid rgba(207, 160, 78, 0.45);
     }
 
     .badge-base {
       background: var(--surface-soft);
-      color: var(--primary);
+      color: var(--primary-dark);
     }
 
     .badge-ok {
@@ -279,88 +376,96 @@
     }
 
     .stat-box {
-      background: var(--surface-soft);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(253, 232, 241, 0.75));
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
     }
 
     .stat-label {
       font-size: 0.8rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
     .stat-value {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      color: var(--primary);
-      margin-top: 2px;
+      color: var(--primary-dark);
+      margin-top: 3px;
     }
 
     .item-card {
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      background: rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.94);
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #2a1d28;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 14px;
+      bottom: 22px;
+      right: 22px;
+      background: #2c1b29;
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 16px;
       font-size: 0.9rem;
-      z-index: 999;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-      max-width: 360px;
+      z-index: 9999;
+      box-shadow: 0 12px 28px rgba(44, 27, 41, 0.3);
+      max-width: 380px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(42, 29, 40, 0.56);
+      background: rgba(44, 27, 41, 0.58);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 1000;
       overflow-y: auto;
     }
 
     .modal-box {
-      background: var(--surface);
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      max-width: 780px;
+      max-width: 800px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(44, 27, 41, 0.32);
     }
 
     .tabs-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      padding-bottom: 12px;
     }
   </style>
 </head>
 <body>
   <div class="bg-motion-layer"></div>
+  <div class="bg-sparkles"></div>
+
   <header>
     <div class="header-inner">
-      <div class="brand-trigger" id="brandTrigger" title="Acceso administrativo">
-        <img src="PON_AQUI_EL_ENLACE_DE_TU_LOGO.png" alt="Logo B&amp;H" class="brand-logo-img" onerror="this.style.display='none'" />
+      <div class="brand-trigger" id="brandTrigger" title="Toca aquí para abrir el Panel Privado">
+        <div class="brand-logo-box" id="headerLogoBox">
+          <img id="headerLogoImg" src="" alt="Logo B&amp;H" class="hidden" />
+          <span id="headerLogoFallback">B&amp;H</span>
+        </div>
         <div>
           <span class="brand-title">B&amp;H Beauty &amp; B&amp;H Hadasa Style</span>
-          <span class="brand-sub">Portal de Socias, Facturas y Cuotas de Productos</span>
+          <span class="brand-sub">Boutique Pastel • Cuotas de Productos • Panel Privado</span>
         </div>
       </div>
       <div class="header-actions" id="headerUserBar">
@@ -371,9 +476,22 @@
   </header>
 
   <main>
-    <!-- VISTA 1: REGISTRO + VALIDACIÓN EMAILJS + INGRESO -->
+    <div class="hero-banner">
+      <div>
+        <span class="hero-pill">✨ Belleza, Estilo y Cuotas de Productos</span>
+        <div style="font-weight:800; font-size:1.15rem; color:var(--text);">
+          Planchas, cepillos secadores, kits y compras en tienda desde $15.00
+        </div>
+        <div style="font-size:0.88rem; color:var(--muted);">
+          Inicias en <strong>$0.00</strong> de saldo inicial • Administración segura en el encabezado
+        </div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnQuickOpenAdmin">Panel Privado</button>
+    </div>
+
+    <!-- VISTA 1: REGISTRO + POLÍTICAS + VALIDACIÓN EMAILJS + INGRESO -->
     <section id="authSection" class="card">
-      <div style="display:flex; gap:8px; margin-bottom:14px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
         <button type="button" class="btn btn-primary btn-sm" id="tabShowRegister">Crear cuenta / Validar correo</button>
         <button type="button" class="btn btn-secondary btn-sm" id="tabShowLogin">Ingresar con mi correo</button>
       </div>
@@ -384,7 +502,7 @@
 
       <div id="registerBox">
         <h1 class="card-title">Registro de Socia</h1>
-        <p class="card-sub">Completa tus datos y valida tu correo electrónico para ingresar a la plataforma.</p>
+        <p class="card-sub">Completa tus datos, acepta las condiciones y valida tu correo electrónico.</p>
 
         <div class="grid-2">
           <div>
@@ -413,18 +531,25 @@
 
         <div class="terms-box">
           <strong>Términos, Condiciones y Políticas de B&amp;H Beauty &amp; B&amp;H Hadasa Style</strong>
-          <p style="margin-top:6px;">1. <strong>Saldo inicial y pedido mínimo:</strong> Al registrarte inicias con saldo pendiente en <strong>$0.00</strong>. El pedido mínimo en nuestras tiendas es de <strong>$15.00</strong>.</p>
-          <p style="margin-top:6px;">2. <strong>Pagos y días de gracia:</strong> Cada factura o cuota de producto cuenta con fecha programada y días de gracia para reportar el pago. Los pagos se consideran firmes una vez verificados.</p>
-          <p style="margin-top:6px;">3. <strong>Incumplimiento, mora o desaparición:</strong> Si una clienta o socia no paga en el plazo acordado, presenta atrasos sin justificación o deja de responder, se podrán suspender beneficios o cuotas, reasignar productos y dejar constancia en su expediente.</p>
-          <p style="margin-top:6px;">4. <strong>Entrega y verificación VIP:</strong> Las entregas de productos se coordinan tras verificar el pago correspondiente. El Nivel VIP requiere datos verídicos (dirección, cédula y RIF).</p>
+          <ul>
+            <li><strong>Saldo inicial y pedido mínimo:</strong> Tu cuenta inicia en <strong>$0.00</strong>. El pedido mínimo en tienda es de <strong>$15.00</strong>.</li>
+            <li><strong>Plazos y días de gracia:</strong> Cada factura o cuota de producto tiene fecha programada y días de gracia para reportar el pago. Todo pago se valida una vez verificado.</li>
+            <li><strong>Morosidad, atrasos o desaparición:</strong> Si una clienta o socia incumple los pagos, se atrasa sin justificación o deja de responder/desaparece, se suspenderán cuotas o beneficios VIP, se reasignará el producto o cupo y quedará asentado en su expediente.</li>
+            <li><strong>Entregas y Nivel VIP:</strong> Las entregas de productos se coordinan tras verificar los pagos correspondientes. El Nivel VIP requiere dirección, cédula y RIF reales.</li>
+          </ul>
         </div>
 
         <label class="terms-accept-row" for="acceptTermsCheckbox">
           <input type="checkbox" id="acceptTermsCheckbox" />
-          <span>He leído y acepto los <strong>Términos, Condiciones y Políticas</strong>, incluyendo las reglas de pago, días de gracia y consecuencias por incumplimiento.</span>
+          <span>He leído y acepto los <strong>Términos, Condiciones y Políticas</strong>, incluyendo las reglas de pago, días de gracia y medidas ante morosidad, atrasos o desaparición.</span>
         </label>
 
         <button type="button" class="btn btn-primary" id="btnSendOtp">Registrarme y enviar código de validación</button>
+
+        <div id="otpVerifyBox" class="hidden" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border);">
+          <label for="otpInput">Código de 6 dígitos enviado a tu correo</label>
+          <input type="text" id="otpInput" maxlength="6" placeholder="123456" />
+          <button type="button" class="btn btn-primary" id="btnConfirmOtp">Validar código y entrar</button>
         </div>
       </div>
 
@@ -449,7 +574,7 @@
         </div>
 
         <div class="notice-min">
-          <strong>Pedido mínimo en tienda: $15.00.</strong> Puedes visitar nuestras tiendas y hacer tu pedido por WhatsApp; cuando se registre o facture tu pedido, verás aquí tu monto actualizado.
+          <strong>Pedido mínimo en tienda: $15.00.</strong> Puedes visitar nuestras tiendas y coordinar tu pedido; al registrarse o facturarse, verás aquí tu monto actualizado.
         </div>
 
         <div class="grid-3">
@@ -467,33 +592,31 @@
           </div>
         </div>
 
-        <div id="paymentConfirmedBanner" class="hidden" style="margin-top:14px; padding:12px 14px; border-radius:12px; background:rgba(25, 123, 76, 0.12); color:var(--ok); font-weight:600;">
+        <div id="paymentConfirmedBanner" class="hidden" style="margin-top:14px; padding:12px 14px; border-radius:14px; background:rgba(25, 123, 76, 0.12); color:var(--ok); font-weight:700;">
           ¡Pago procesado exitosamente! Tu comprobante ha sido verificado.
         </div>
       </div>
 
-      <!-- ENLACES A LAS DOS TIENDAS -->
       <div class="card">
         <h2 class="card-title">Nuestras Tiendas</h2>
-        <p class="card-sub">Pedido mínimo en tienda: <strong>$15.00</strong>. Realiza tu pedido y envíalo por WhatsApp.</p>
+        <p class="card-sub">Pedido mínimo en tienda: <strong>$15.00</strong>.</p>
         <div class="grid-2">
           <div class="item-card">
             <h3 style="margin-bottom:6px;">B&amp;H Beauty</h3>
-            <p class="card-sub" style="margin-bottom:10px;">Cosméticos, cuidado personal y belleza.</p>
+            <p class="card-sub" style="margin-bottom:12px;">Cosméticos, cuidado personal y belleza.</p>
             <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="linkStoreBeauty">Ir a B&amp;H Beauty</a>
           </div>
           <div class="item-card">
             <h3 style="margin-bottom:6px;">B&amp;H Hadasa Style</h3>
-            <p class="card-sub" style="margin-bottom:10px;">Ropa, calzado y estilo.</p>
+            <p class="card-sub" style="margin-bottom:12px;">Ropa, calzado y estilo.</p>
             <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="linkStoreStyle">Ir a B&amp;H Hadasa Style</a>
           </div>
         </div>
       </div>
 
-      <!-- VERIFICACIÓN NIVEL VIP (CÉDULA, RIF Y DIRECCIÓN) -->
       <div id="vipKycCard" class="card hidden">
         <h2 class="card-title">Verificación de Nivel VIP</h2>
-        <p class="card-sub">Al avanzar a Nivel VIP, completa tu dirección y sube las fotos de tu <strong>Cédula</strong> y <strong>RIF</strong>.</p>
+        <p class="card-sub">Completa tu dirección y sube las fotos de tu <strong>Cédula</strong> y <strong>RIF</strong>.</p>
 
         <label for="vipAddressInput">Dirección de habitación / entrega</label>
         <input type="text" id="vipAddressInput" placeholder="Sector, calle, casa/edificio, ciudad" />
@@ -513,14 +636,12 @@
         <p class="card-sub" id="vipKycStatusText" style="margin-top:10px; margin-bottom:0;"></p>
       </div>
 
-      <!-- FACTURAS DE LA SOCIA -->
       <div class="card">
         <h2 class="card-title">Mis Facturas</h2>
         <p class="card-sub">Si aún no tienes pedidos facturados, tu saldo aparece en <strong>$0.00</strong>.</p>
         <div id="userInvoicesList"></div>
       </div>
 
-      <!-- PLANES DE CUOTAS DE PRODUCTOS ASIGNADOS -->
       <div class="card">
         <h2 class="card-title">Mis Cuotas de Productos</h2>
         <p class="card-sub">Detalle de cuotas quincenales (cada 15 días), días para cancelar y fecha de entrega.</p>
@@ -530,17 +651,17 @@
   </main>
 
   <!-- MODAL DE ACCESO / PANEL PRIVADO -->
-  <div id="adminModal" class="modal-backdrop hidden">
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 class="card-title" style="margin-bottom:0;">Panel Privado de Administración</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <h2 class="card-title" id="adminModalTitle" style="margin-bottom:0;">Panel Privado de Administración</h2>
         <button type="button" class="btn btn-secondary btn-sm" id="btnCloseAdminModal">Cerrar</button>
       </div>
 
       <div id="adminPinGate">
-        <p class="card-sub">Ingresa el PIN de acceso para abrir el panel privado.</p>
+        <p class="card-sub">Ingresa el PIN de acceso para abrir el panel privado (por defecto: <strong>1234</strong>).</p>
         <label for="adminPinInput">PIN</label>
-        <input type="password" id="adminPinInput" placeholder="1234" />
+        <input type="password" id="adminPinInput" placeholder="1234" autocomplete="off" />
         <button type="button" class="btn btn-primary" id="btnUnlockAdmin">Entrar al panel</button>
       </div>
 
@@ -549,10 +670,9 @@
           <button type="button" class="btn btn-primary btn-sm" data-admintab="tabStoresCfg">Tiendas y links</button>
           <button type="button" class="btn btn-secondary btn-sm" data-admintab="tabPaymentsCfg">Facturas y cuotas</button>
           <button type="button" class="btn btn-secondary btn-sm" data-admintab="tabUsersVip">Socias y Nivel VIP</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-admintab="tabServicesCfg">Conexiones y respaldo</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-admintab="tabServicesCfg">Conexiones y diseño</button>
         </div>
 
-        <!-- TAB 1: TIENDAS Y LINKS -->
         <div id="tabStoresCfg">
           <p class="card-sub">Configura los enlaces de tus tiendas (pedido mínimo en tienda: $15.00).</p>
           <label for="cfgLinkBeauty">Enlace B&amp;H Beauty</label>
@@ -564,10 +684,9 @@
           <button type="button" class="btn btn-primary" id="btnSaveStoresCfg">Guardar enlaces de tiendas</button>
         </div>
 
-        <!-- TAB 2: FACTURAS Y CUOTAS DE PRODUCTOS -->
         <div id="tabPaymentsCfg" class="hidden">
           <div class="item-card" style="background:var(--surface-soft);">
-            <h3 style="margin-bottom:8px;">Asignar factura de pedido (ej. pedido por WhatsApp)</h3>
+            <h3 style="margin-bottom:8px;">Asignar factura de pedido</h3>
             <label for="newInvUserEmail">Correo de la socia</label>
             <input type="email" id="newInvUserEmail" placeholder="socia@correo.com" />
 
@@ -589,8 +708,7 @@
 
           <hr style="margin:16px 0; opacity:0.25;" />
 
-          <!-- PLAN DE CUOTAS DE PRODUCTO -->
-          <div id="cuotasProductoAdminBox" style="padding:14px; border-radius:14px; background:var(--surface-soft); border:1px solid var(--border); margin-bottom:14px;">
+          <div id="cuotasProductoAdminBox" style="padding:14px; border-radius:16px; background:var(--surface-soft); border:1px solid var(--border); margin-bottom:14px;">
             <h3 style="margin-bottom:8px;">Plan de Cuotas de Producto (B&amp;H Beauty / B&amp;H Hadasa Style)</h3>
 
             <div class="grid-2">
@@ -645,16 +763,22 @@
           <div id="cuotasProductoAdminLista"></div>
         </div>
 
-        <!-- TAB 3: SOCIAS Y NIVEL VIP -->
         <div id="tabUsersVip" class="hidden">
           <p class="card-sub">Activa o desactiva el Nivel VIP y revisa cédula, RIF y dirección de cada socia.</p>
           <div id="adminUsersList"></div>
         </div>
 
-        <!-- TAB 4: EMAILJS, FIREBASE, CLOUDINARY Y GITHUB -->
         <div id="tabServicesCfg" class="hidden">
-          <p class="card-sub">Conecta EmailJS, Firebase Firestore, Cloudinary y el respaldo en GitHub.</p>
+          <p class="card-sub">Personaliza logo y GIF de fondo, y conecta EmailJS, Firebase, Cloudinary y GitHub.</p>
 
+          <h3>Logo y GIF de Fondo</h3>
+          <label for="cfgLogoUrl">Enlace directo de tu Logo (PNG / JPG / GIF)</label>
+          <input type="url" id="cfgLogoUrl" placeholder="https://.../logo.png" />
+
+          <label for="cfgBgGifUrl">Enlace directo de tu GIF de fondo</label>
+          <input type="url" id="cfgBgGifUrl" placeholder="https://.../fondo.gif" />
+
+          <hr style="margin:14px 0; opacity:0.25;" />
           <h3>EmailJS (Validación de correo)</h3>
           <div class="grid-2">
             <div>
@@ -670,7 +794,7 @@
           <input type="text" id="cfgEjsKey" placeholder="Public Key de EmailJS" />
 
           <hr style="margin:14px 0; opacity:0.25;" />
-          <h3>Firebase Firestore (Expedientes y facturas)</h3>
+          <h3>Firebase Firestore</h3>
           <div class="grid-2">
             <div>
               <label for="cfgFbApiKey">Firebase apiKey</label>
@@ -691,7 +815,7 @@
           </div>
 
           <hr style="margin:14px 0; opacity:0.25;" />
-          <h3>Cloudinary (Fotos de Cédula y RIF en Nivel VIP)</h3>
+          <h3>Cloudinary (Cédula y RIF en Nivel VIP)</h3>
           <label for="cfgCloudName">Cloudinary Cloud Name</label>
           <input type="text" id="cfgCloudName" placeholder="Ej: dxyz123ab" />
 
@@ -717,7 +841,7 @@
           <input type="text" id="cfgAdminPin" placeholder="1234" />
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="btnSaveServicesCfg">Guardar Conexiones</button>
+            <button type="button" class="btn btn-primary" id="btnSaveServicesCfg">Guardar Conexiones y Diseño</button>
             <button type="button" class="btn btn-secondary" id="btnManualGitHubBackup">Respaldar ahora en GitHub</button>
           </div>
         </div>
@@ -732,7 +856,7 @@
     import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
     import { getFirestore, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-    const STORAGE_KEY = 'bh_vip_portal_state_v1';
+    const STORAGE_KEY = 'bh_vip_portal_state_v2';
     let pendingRegistration = null;
     let generatedOtp = '';
 
@@ -742,6 +866,8 @@
       cuotasProductos: [],
       config: {
         adminPin: '1234',
+        logoUrl: '',
+        bgGifUrl: '',
         linkBeauty: 'https://breidyacuna.github.io',
         linkStyle: 'https://breidyacuna.github.io',
         ejsService: '',
@@ -781,7 +907,43 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      applyVisualConfig();
       syncUserToFirestoreIfReady();
+    }
+
+    function applyVisualConfig() {
+      const logoImg = document.getElementById('headerLogoImg');
+      const logoFallback = document.getElementById('headerLogoFallback');
+      const bgLayer = document.querySelector('.bg-motion-layer');
+      const logoUrl = (state.config.logoUrl || '').trim();
+      const gifUrl = (state.config.bgGifUrl || '').trim();
+
+      if (logoImg && logoFallback) {
+        if (logoUrl) {
+          logoImg.src = logoUrl;
+          logoImg.classList.remove('hidden');
+          logoFallback.classList.add('hidden');
+        } else {
+          logoImg.classList.add('hidden');
+          logoFallback.classList.remove('hidden');
+        }
+      }
+
+      if (bgLayer) {
+        if (gifUrl) {
+          bgLayer.style.animation = 'none';
+          bgLayer.style.backgroundImage = `linear-gradient(135deg, rgba(255, 242, 247, 0.72), rgba(245, 236, 255, 0.72)), url("${gifUrl.replace(/"/g, '')}")`;
+          bgLayer.style.backgroundSize = 'cover';
+          bgLayer.style.backgroundPosition = 'center';
+        } else {
+          bgLayer.style.animation = 'pastelFloat 14s ease-in-out infinite alternate';
+          bgLayer.style.backgroundImage = `
+            radial-gradient(circle at 15% 20%, rgba(255, 194, 220, 0.55), transparent 45%),
+            radial-gradient(circle at 85% 15%, rgba(214, 186, 255, 0.50), transparent 45%),
+            radial-gradient(circle at 50% 85%, rgba(255, 228, 179, 0.55), transparent 50%)
+          `;
+        }
+      }
     }
 
     function notify(msg) {
@@ -796,6 +958,25 @@
       return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('adminModal');
+      const pinGate = document.getElementById('adminPinGate');
+      const panelBody = document.getElementById('adminPanelBody');
+      const pinInput = document.getElementById('adminPinInput');
+
+      modal.classList.remove('hidden');
+      pinGate.classList.remove('hidden');
+      panelBody.classList.add('hidden');
+      if (pinInput) {
+        pinInput.value = '';
+        setTimeout(() => pinInput.focus(), 60);
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
     }
 
     async function syncUserToFirestoreIfReady() {
@@ -1006,6 +1187,8 @@
         apellido: data.apellido.trim(),
         cedula: data.cedula.trim(),
         telefono: data.telefono.trim(),
+        acceptedTerms: true,
+        acceptedTermsAt: data.acceptedTermsAt || new Date().toISOString(),
         verifiedEmail: true,
         isVip: false,
         vipAddress: '',
@@ -1245,6 +1428,8 @@
 
     function fillAdminInputs() {
       const c = state.config;
+      document.getElementById('cfgLogoUrl').value = c.logoUrl || '';
+      document.getElementById('cfgBgGifUrl').value = c.bgGifUrl || '';
       document.getElementById('cfgLinkBeauty').value = c.linkBeauty || '';
       document.getElementById('cfgLinkStyle').value = c.linkStyle || '';
       document.getElementById('cfgEjsService').value = c.ejsService || '';
@@ -1315,6 +1500,16 @@
     };
 
     document.addEventListener('DOMContentLoaded', () => {
+      applyVisualConfig();
+
+      document.getElementById('brandTrigger').addEventListener('click', openAdminModal);
+      document.getElementById('btnQuickOpenAdmin').addEventListener('click', openAdminModal);
+      document.getElementById('btnCloseAdminModal').addEventListener('click', closeAdminModal);
+
+      document.getElementById('adminModal').addEventListener('click', (e) => {
+        if (e.target.id === 'adminModal') closeAdminModal();
+      });
+
       document.getElementById('tabShowRegister').addEventListener('click', () => {
         document.getElementById('registerBox').classList.remove('hidden');
         document.getElementById('loginBox').classList.add('hidden');
@@ -1323,221 +1518,6 @@
       document.getElementById('tabShowLogin').addEventListener('click', () => {
         document.getElementById('registerBox').classList.add('hidden');
         document.getElementById('loginBox').classList.remove('hidden');
-      });
-
-      document.getElementById('btnSendOtp').addEventListener('click', async () => {
-        const nombre = document.getElementById('regNombre').value.trim();
-        const apellido = document.getElementById('regApellido').value.trim();
-        const cedula = document.getElementById('regCedula').value.trim();
-        const telefono = document.getElementById('regTelefono').value.trim();
-        const email = document.getElementById('regEmail').value.trim().toLowerCase();
-
-        if (!nombre || !apellido || !email || !email.includes('@')) {
-          notify('Completa al menos nombre, apellido y un correo válido.');
-          return;
-        }
-
-        pendingRegistration = { nombre, apellido, cedula, telefono, email, acceptedTermsAt: new Date().toISOString() };
-        generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-
-        try {
-          await sendOtpEmail(email, generatedOtp);
-          document.getElementById('otpVerifyBox').classList.remove('hidden');
-          notify('Código enviado. Revisa tu correo e introdúcelo aquí.');
-        } catch (err) {
-          notify('Error al enviar correo: ' + (err.message || 'revisa EmailJS'));
-        }
-      });
-
-      document.getElementById('btnConfirmOtp').addEventListener('click', async () => {
-        const code = document.getElementById('otpInput').value.trim();
-        if (!pendingRegistration || code !== generatedOtp) {
-          notify('El código no coincide.');
-          return;
-        }
-        const emailKey = pendingRegistration.email;
-        const remoteUser = await loadUserFromFirestoreIfExists(emailKey);
-        state.users[emailKey] = remoteUser
-          ? { ...makeInitialUser(pendingRegistration), ...remoteUser, verifiedEmail: true }
-          : makeInitialUser(pendingRegistration);
-        state.currentUserEmail = emailKey;
-        pendingRegistration = null;
-        generatedOtp = '';
-        saveState();
-        renderPlatform();
-        notify('¡Correo validado! Bienvenida a la plataforma.');
-      });
-
-      document.getElementById('btnLoginEmail').addEventListener('click', async () => {
-        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-        if (!email) {
-          notify('Escribe tu correo electrónico.');
-          return;
-        }
-        if (!state.users[email]) {
-          const remote = await loadUserFromFirestoreIfExists(email);
-          if (remote) {
-            state.users[email] = remote;
-          }
-        }
-        if (!state.users[email]) {
-          notify('Ese correo no está registrado aún. Regístrate primero.');
-          return;
-        }
-        state.currentUserEmail = email;
-        saveState();
-        renderPlatform();
-        notify('Sesión iniciada.');
-      });
-
-      document.getElementById('btnLogout').addEventListener('click', () => {
-        state.currentUserEmail = null;
-        saveState();
-        renderPlatform();
-      });
-
-      document.getElementById('btnSubmitVipKyc').addEventListener('click', async () => {
-        const user = state.currentUserEmail ? state.users[state.currentUserEmail] : null;
-        if (!user) return;
-        const address = document.getElementById('vipAddressInput').value.trim();
-        const cedFile = document.getElementById('vipCedulaFile').files[0];
-        const rifFile = document.getElementById('vipRifFile').files[0];
-
-        if (!address) {
-          notify('Escribe tu dirección.');
-          return;
-        }
-
-        try {
-          if (cedFile) {
-            user.vipCedulaUrl = await uploadVipDocToCloudinary(cedFile, state.config);
-          }
-          if (rifFile) {
-            user.vipRifUrl = await uploadVipDocToCloudinary(rifFile, state.config);
-          }
-          user.vipAddress = address;
-          user.vipKycStatus = (user.vipCedulaUrl && user.vipRifUrl) ? 'enviado' : 'parcial';
-          saveState();
-          renderPlatform();
-          await backupExpedientesToGitHub({ users: state.users, cuotasProductos: state.cuotasProductos }, state.config);
-          notify('Verificación VIP guardada.');
-        } catch (err) {
-          notify(err.message || 'Error al guardar verificación VIP.');
-        }
-      });
-
-      document.getElementById('brandTrigger').addEventListener('click', () => {
-        document.getElementById('adminModal').classList.remove('hidden');
-        document.getElementById('adminPinInput').value = '';
-      });
-
-      document.getElementById('btnCloseAdminModal').addEventListener('click', () => {
-        document.getElementById('adminModal').classList.add('hidden');
-      });
-
-      document.getElementById('btnUnlockAdmin').addEventListener('click', () => {
-        const pin = document.getElementById('adminPinInput').value.trim();
-        if (pin !== (state.config.adminPin || '1234')) {
-          notify('PIN incorrecto.');
-          return;
-        }
-        document.getElementById('adminPinGate').classList.add('hidden');
-        document.getElementById('adminPanelBody').classList.remove('hidden');
-        renderAdminSections();
-      });
-
-      document.querySelectorAll('[data-admintab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetId = btn.getAttribute('data-admintab');
-          ['tabStoresCfg', 'tabPaymentsCfg', 'tabUsersVip', 'tabServicesCfg'].forEach(id => {
-            document.getElementById(id).classList.toggle('hidden', id !== targetId);
-          });
-          document.querySelectorAll('[data-admintab]').forEach(b => {
-            b.classList.toggle('btn-primary', b === btn);
-            b.classList.toggle('btn-secondary', b !== btn);
-          });
-        });
-      });
-
-      document.getElementById('btnSaveStoresCfg').addEventListener('click', () => {
-        state.config.linkBeauty = document.getElementById('cfgLinkBeauty').value.trim();
-        state.config.linkStyle = document.getElementById('cfgLinkStyle').value.trim();
-        saveState();
-        renderPlatform();
-        notify('Enlaces de tiendas guardados.');
-      });
-
-      document.getElementById('btnCreateInvoiceAdmin').addEventListener('click', () => {
-        const email = document.getElementById('newInvUserEmail').value.trim().toLowerCase();
-        const concepto = document.getElementById('newInvConcept').value.trim() || 'Pedido B&H';
-        const monto = parseFloat(document.getElementById('newInvAmount').value);
-
-        if (!email || !state.users[email]) {
-          notify('Ingresa el correo de una socia registrada.');
-          return;
-        }
-        if (isNaN(monto) || monto <= 0) {
-          notify('Ingresa un monto mayor a 0.00.');
-          return;
-        }
-
-        const nuevaFactura = {
-          id: 'FAC-' + Math.floor(1000 + Math.random() * 9000),
-          concepto,
-          monto,
-          estado: 'pendiente',
-          referencia: '',
-          fecha: new Date().toLocaleDateString()
-        };
-
-        state.users[email].invoices = state.users[email].invoices || [];
-        state.users[email].invoices.unshift(nuevaFactura);
-        saveState();
-        renderPlatform();
-        renderAdminPendingPayments();
-        document.getElementById('newInvConcept').value = '';
-        document.getElementById('newInvAmount').value = '';
-        notify(`Factura ${nuevaFactura.id} por $${monto.toFixed(2)} asignada a ${email}.`);
-      });
-
-      document.getElementById('prodCuotaPrecio').addEventListener('input', actualizarResumenCuotaProducto);
-      document.getElementById('prodCuotaCantidad').addEventListener('input', actualizarResumenCuotaProducto);
-
-      document.getElementById('btnCrearCuotaProducto').addEventListener('click', async () => {
-        try {
-          const plan = crearCuotaProductoDesdeAdmin(state, () => {
-            saveState();
-            renderPlatform();
-            renderAdminProductPlans();
-          });
-          notify(`Plan ${plan.id} creado ($${plan.montoCuota.toFixed(2)} por cuota).`);
-          try {
-            await backupExpedientesToGitHub({ users: state.users, cuotasProductos: state.cuotasProductos }, state.config);
-          } catch (e) {
-            console.warn(e);
-          }
-        } catch (err) {
-          notify(err.message || 'No se pudo crear el plan de cuotas.');
-        }
-      });
-
-      document.getElementById('btnSaveServicesCfg').addEventListener('click', () => {
-        state.config.ejsService = document.getElementById('cfgEjsService').value.trim();
-        state.config.ejsTemplate = document.getElementById('cfgEjsTemplate').value.trim();
-        state.config.ejsKey = document.getElementById('cfgEjsKey').value.trim();
-        state.config.fbApiKey = document.getElementById('cfgFbApiKey').value.trim();
-        state.config.fbAuthDomain = document.getElementById('cfgFbAuthDomain').value.trim();
-        state.config.fbProjectId = document.getElementById('cfgFbProjectId').value.trim();
-        state.config.fbAppId = document.getElementById('cfgFbAppId').value.trim();
-        state.config.cloudName = document.getElementById('cfgCloudName').value.trim();
-        state.config.uploadPreset = document.getElementById('cfgUploadPreset').value.trim();
-        state.config.ghOwner = document.getElementById('cfgGhOwner').value.trim();
-        state.config.ghRepo = document.getElementById('cfgGhRepo').value.trim();
-        state.config.ghPath = document.getElementById('cfgGhPath').value.trim() || 'expedientes_vip.json';
-        state.config.ghToken = document.getElementById('cfgGhToken').value.trim();
-        state.config.adminPin = document.getElementById('cfgAdminPin').value.trim() || '1234';
-        saveState();
-        notify('Conexiones y configuración guardadas.');
       });
 
       document.getElementById('btnSendOtp').addEventListener('click', async () => {
@@ -1558,7 +1538,14 @@
           return;
         }
 
-        pendingRegistration = { nombre, apellido, cedula, telefono, email, acceptedTermsAt: new Date().toISOString() };
+        pendingRegistration = {
+          nombre,
+          apellido,
+          cedula,
+          telefono,
+          email,
+          acceptedTermsAt: new Date().toISOString()
+        };
         generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
 
         try {
@@ -1647,15 +1634,6 @@
         }
       });
 
-      document.getElementById('brandTrigger').addEventListener('click', () => {
-        document.getElementById('adminModal').classList.remove('hidden');
-        document.getElementById('adminPinInput').value = '';
-      });
-
-      document.getElementById('btnCloseAdminModal').addEventListener('click', () => {
-        document.getElementById('adminModal').classList.add('hidden');
-      });
-
       document.getElementById('btnUnlockAdmin').addEventListener('click', () => {
         const pin = document.getElementById('adminPinInput').value.trim();
         if (pin !== (state.config.adminPin || '1234')) {
@@ -1665,6 +1643,12 @@
         document.getElementById('adminPinGate').classList.add('hidden');
         document.getElementById('adminPanelBody').classList.remove('hidden');
         renderAdminSections();
+      });
+
+      document.getElementById('adminPinInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          document.getElementById('btnUnlockAdmin').click();
+        }
       });
 
       document.querySelectorAll('[data-admintab]').forEach(btn => {
@@ -1743,6 +1727,8 @@
       });
 
       document.getElementById('btnSaveServicesCfg').addEventListener('click', () => {
+        state.config.logoUrl = document.getElementById('cfgLogoUrl').value.trim();
+        state.config.bgGifUrl = document.getElementById('cfgBgGifUrl').value.trim();
         state.config.ejsService = document.getElementById('cfgEjsService').value.trim();
         state.config.ejsTemplate = document.getElementById('cfgEjsTemplate').value.trim();
         state.config.ejsKey = document.getElementById('cfgEjsKey').value.trim();
@@ -1755,26 +1741,4 @@
         state.config.ghOwner = document.getElementById('cfgGhOwner').value.trim();
         state.config.ghRepo = document.getElementById('cfgGhRepo').value.trim();
         state.config.ghPath = document.getElementById('cfgGhPath').value.trim() || 'expedientes_vip.json';
-        state.config.ghToken = document.getElementById('cfgGhToken').value.trim();
-        state.config.adminPin = document.getElementById('cfgAdminPin').value.trim() || '1234';
-        saveState();
-        notify('Conexiones y configuración guardadas.');
-      });
-
-      document.getElementById('btnManualGitHubBackup').addEventListener('click', async () => {
-        try {
-          await backupExpedientesToGitHub(
-            { users: state.users, cuotasProductos: state.cuotasProductos, actualizadoEn: new Date().toISOString() },
-            state.config
-          );
-          notify('Respaldo guardado en GitHub correctamente.');
-        } catch (err) {
-          notify('Error en respaldo GitHub: ' + (err.message || 'revisa usuario, repo y token'));
-        }
-      });
-
-      renderPlatform();
-    });
-  </script>
-</body>
-</html>
+        state.config.
